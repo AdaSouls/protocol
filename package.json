@@ -1,12 +1,24 @@
 {
-  "name": "@aldea/protocol",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@adasouls/protocol",
+  "version": "0.1.0",
   "license": "MIT",
-  "description": "ALDEA protocol contracts on Base (pure Foundry): AlmaAnchorRegistry, AtlasRegistry and AldeaCouncilExecutor.",
+  "description": "AdaSouls shared rails on Base: AlmaAnchorRegistry (ALMA anchors) and AtlasRegistry (worlds, versions and clients).",
+  "type": "module",
+  "files": [
+    "src",
+    "abis",
+    "deployments"
+  ],
+  "exports": {
+    "./abis/*.json": "./abis/*.json",
+    "./deployments/*.json": "./deployments/*.json",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "forge build",
     "test": "forge test",
+    "abis": "forge build && node scripts/export-abis.mjs",
+    "prepublishOnly": "npm run abis",
     "deploy:local": "forge script script/Deploy.s.sol --rpc-url http://127.0.0.1:8545 --broadcast",
     "deploy:base-sepolia": "forge script script/Deploy.s.sol --rpc-url ${BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org} --broadcast --verify",
     "deploy:base": "forge script script/Deploy.s.sol --rpc-url ${BASE_RPC_URL:-https://mainnet.base.org} --broadcast --verify"
@@ -14,9 +26,15 @@
   "devDependencies": {
     "forge-std": "github:foundry-rs/forge-std#ba4733c33497dd0c0983dcc033d7645576cc46e5"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ALDEA-DAO/aldea-world.git",
-    "directory": "packages/protocol"
-  }
+    "url": "git+https://github.com/AdaSouls/protocol.git"
+  },
+  "homepage": "https://github.com/AdaSouls/protocol#readme",
+  "bugs": "https://github.com/AdaSouls/protocol/issues",
+  "keywords": ["alma", "adasouls", "base", "solidity", "identity", "registry"]
 }

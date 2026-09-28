@@ -1,3 +1,10 @@
+node_modules/
 out/
 cache/
 broadcast/
+abis/
+.env
+.env.*
+!.env.example
+# Local chains are never published
+deployments/31337.json
